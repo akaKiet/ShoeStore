@@ -1,0 +1,110 @@
+<div class="container storedshoes py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-danger mb-0">
+            <i class="bi bi-trash3-fill"></i> Quản lý thùng rác
+        </h2>
+        <a href="/me/stored/shoes" class="btn btn-outline-dark rounded-pill px-3">
+            <i class="bi bi-arrow-return-left"></i> Danh sách sản phẩm
+        </a>
+    </div>
+
+    <div class="table-responsive shadow rounded-3">
+        <table class="table align-middle table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col" class="text-center">#</th>
+                    <th scope="col">Tên sản phẩm</th>
+                    <th scope="col">Giá</th>
+                    <th scope="col">Thương hiệu</th>
+                    <th scope="col">Ngày xóa</th>
+                    <th scope="col" class="text-center">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each shoes}}
+                <tr>
+                    <td class="text-center fw-semibold">{{sum @index 1}}</td>
+                    <td class="fw-semibold text-dark">{{this.name}}</td>
+                    <td class="fw-bold text-success">{{this.price}} ₫</td>
+                    <td><span class="badge bg-secondary px-3 py-2">{{this.brand}}</span></td>
+                    <td><i class="bi bi-calendar-event"></i> {{this.deletedAt}}</td>
+                    <td class="text-center">
+                        <a href="" class="btn btn-sm btn-outline-warning me-2 btn-restore rounded-pill px-3" data-id="{{this._id}}">
+                            <i class="bi bi-arrow-clockwise"></i> Khôi phục
+                        </a>
+                        <a href="/shoes/{{this._id}}/edit" class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                           data-bs-toggle="modal" data-id="{{this._id}}" data-bs-target="#delete-shoe-modal">
+                            <i class="bi bi-trash"></i> Xóa vĩnh viễn
+                        </a>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        <div class="text-muted">Bạn chưa xóa sản phẩm nào.</div>
+                        <a href="/me/stored/shoes" class="btn btn-primary mt-2 rounded-pill px-4">
+                            <i class="bi bi-arrow-return-left"></i> Quay lại danh sách
+                        </a>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Bootstrap icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Modal Xóa -->
+<div id="delete-shoe-modal" class="modal fade" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0 rounded-3">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title"><i class="bi bi-exclamation-triangle"></i> XÓA SẢN PHẨM</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="fs-5">Bạn có chắc chắn muốn <span class="fw-bold text-danger">xóa vĩnh viễn</span> sản phẩm này?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+        <button id="btn-delete-shoe" type="button" class="btn btn-danger rounded-pill px-4">Xóa bỏ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<form name="delete-shoe-form" method="POST"></form>
+<form name="restore-shoe-form" method="POST"></form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var shoeId
+        var deleteForm = document.forms['delete-shoe-form']
+        var restoreForm = document.forms['restore-shoe-form']
+        var btnDeleteShoe = document.getElementById('btn-delete-shoe')
+        var restoreBtn = $('.btn-restore')
+
+        //When dialog confirm clicked
+        $('#delete-shoe-modal').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget)
+            shoeId = button.data('id')
+            console.log(shoeId)
+        })
+
+        btnDeleteShoe.onclick = function () {
+            deleteForm.action = '/shoes/' + shoeId + '/force?_method=DELETE'
+            deleteForm.submit();
+        }
+
+        restoreBtn.click(function (e) {
+            e.preventDefault();
+            var shoeId = $(this).data('id');
+
+            restoreForm.action = '/shoes/' + shoeId + '/restore?_method=PATCH'
+            restoreForm.submit();
+        })
+
+    })
+</script>

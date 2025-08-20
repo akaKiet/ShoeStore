@@ -1,0 +1,61 @@
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card show-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Cập nhật sản phẩm</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/shoes/{{shoe._id}}?_method=PUT" method="POST">
+                         <!-- Tên sản phẩm -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-semibold">Tên sản phẩm</label>
+                            <input type="text" name="name" value="{{shoe.name}}"id="name" class="form-control" placeholder="Nhập tên sản phẩm" required>
+                        </div>
+
+                        <!-- Giá -->
+                        <div class="mb-3">
+                            <label for="price" class="form-label fw-semibold">Giá (₫)</label>
+                            <input type="text" name="price" value="{{shoe.price}}"id="price" class="form-control" placeholder="Nhập giá" required>
+                        </div>
+
+                        <!-- Mô tả ngắn -->
+                        <div class="mb-3">
+                            <label for="description" class="form-label fw-semibold">Mô tả chi tiết</label>
+                            <textarea name="description" id="description" class="form-control" rows="4" placeholder="Nhập mô tả chi tiết">{{shoe.description}}</textarea>
+                        </div>
+
+                        <!-- Màu sắc -->
+                        <div class="mb-3">
+                            <label for="color" class="form-label fw-semibold">Màu sắc</label>
+                            <input type="text" name="color" value="{{shoe.color}}"id="color" class="form-control" placeholder="Ví dụ: Đen, Trắng, Xanh">
+                        </div>
+
+                         <!-- Thương hiệu -->
+                        <div class="mb-3">
+                            <label for="brand" class="form-label fw-semibold">Thương hiệu</label>
+                            <input type="text" name="brand" value="{{shoe.brand}}"id="brand" class="form-control" placeholder="Nhập tên thương hiệu">
+                        </div>
+
+                        <!-- Size -->
+                        <div class="mb-3">
+                            <label for="sizes" class="form-label fw-semibold">Size</label>
+                            <input type="text" name="sizes" value="{{shoe.sizes}}"id="sizes" class="form-control" placeholder="Ví dụ: 38, 39, 40">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="image" class="form-label fw-semibold">Hình ảnh</label>
+                            <input type="text" name="image" value="{{shoe.image}}"id="image" class="form-control" placeholder="Găn link hình ảnh">
+                        </div>
+
+                        <!-- Nút submit -->
+                        <div class="d-grvalue="{{shoe}}"id">
+                            <button type="submit" class="btn btn-primary btn-lg">Lưu lại</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

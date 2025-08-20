@@ -1,0 +1,78 @@
+<section class="hero-section d-flex flex-column justify-content-center align-items-center text-center text-white">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">Chào mừng đến với <span class="textlogo text-danger">TrnTnKit</span></h1>
+        <p class="lead mb-4">
+            Nơi bạn tìm thấy những đôi giày thời trang, chất lượng và phù hợp với xu hướng.
+        </p>
+        <a href="" class="btn btn-lg btn-light shadow">Khám phá ngay</a>
+    </div>
+</section>
+
+<section id="products">
+    <div class="container">
+       <div class="slider-wrapper">
+            <h1 class="slider-title">
+                <span>Sản phẩm nổi bật</span>
+            </h1>
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2hvZXN8ZW58MHx8MHx8fDA%3D" alt="">
+                        <div class="slide-info">
+                            <h3>Addias</h3>
+                            <p>2025</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://t3.ftcdn.net/jpg/06/12/00/18/360_F_612001823_TkzT0xmIgagoDCyQ0yuJYEGu8j6VNVYT.jpg" alt="">
+                        <div class="slide-info">
+                            <h3>Addias</h3>
+                            <p>2025</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://mostaql.hsoubcdn.com/uploads/thumbnails/1009333/60c770e9a2244/Blender-Project-100415.png" alt="">
+                        <div class="slide-info">
+                            <h3>Addias</h3>
+                            <p>2025</p>
+                        </div>
+                    </div>
+                </div>
+                        <!-- Nút điều khiển -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+       </div>
+    </div>
+</section>
+
+<section id="list-products" class="mt-4 mb-4">
+    <div class="container text-center">
+        <div class="row g-4"> <!-- g-4 tạo khoảng cách giữa các cột -->
+            {{#each shoes}}
+            <div class="col-md-4">
+
+                <div class="card product-card h-100 shadow-sm border-0">
+                    <div class="card-img-container">
+                        <img src=" {{this.image}} " class="card-img-top" alt="Product">
+                    </div>
+                    <div class="card-body text-start">
+                        <h5 class="card-title fw-bold">{{this.name}}</h5>
+                        <p class="card-text text-muted small">{{this.description}}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price fw-bold text-danger">{{this.price}}</span>
+                            <a href="/shoes/{{this.slug}}" class="btn btn-sm btn-outline-primary rounded-pill">Xem ngay</a>
+                        </div>
+                    </div>
+                </div>   
+            </div>
+            {{/each}}
+            
+        </div>
+    </div>
+</section>
+
+ <style>
+    
+ </style>

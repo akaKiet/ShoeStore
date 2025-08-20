@@ -1,0 +1,85 @@
+<div class="container py-5 mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <!-- Header -->
+        <div class="card-header bg-gradient text-white text-center py-4"
+             style="background: linear-gradient(135deg, #007bff, #0056b3);">
+          <h3 class="mb-0 fw-bold text-success"><i class="bi bi-plus-circle"></i> Thêm sản phẩm</h3>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+          <form action="/shoes/store" method="POST" class="row g-3">
+            
+            <!-- Tên sản phẩm -->
+            <div class="col-md-6">
+              <label for="name" class="form-label fw-semibold">
+                <i class="bi bi-tag"></i> Tên sản phẩm
+              </label>
+              <input type="text" name="name" id="name" class="form-control rounded-3" placeholder="Nhập tên sản phẩm" required>
+            </div>
+
+            <!-- Giá -->
+            <div class="col-md-6">
+              <label for="price" class="form-label fw-semibold">
+                <i class="bi bi-cash-stack"></i> Giá (₫)
+              </label>
+              <input type="text" name="price" id="price" class="form-control rounded-3" placeholder="Nhập giá" required>
+            </div>
+
+            <!-- Mô tả chi tiết -->
+            <div class="col-12">
+              <label for="description" class="form-label fw-semibold">
+                <i class="bi bi-card-text"></i> Mô tả chi tiết
+              </label>
+              <textarea name="description" id="description" class="form-control rounded-3" rows="4" placeholder="Nhập mô tả chi tiết"></textarea>
+            </div>
+
+            <!-- Màu sắc -->
+            <div class="col-md-6">
+              <label for="color" class="form-label fw-semibold">
+                <i class="bi bi-palette"></i> Màu sắc
+              </label>
+              <input type="text" name="color" id="color" class="form-control rounded-3" placeholder="Ví dụ: Đen, Trắng, Xanh">
+            </div>
+
+            <!-- Thương hiệu -->
+            <div class="col-md-6">
+              <label for="brand" class="form-label fw-semibold">
+                <i class="bi bi-building"></i> Thương hiệu
+              </label>
+              <input type="text" name="brand" id="brand" class="form-control rounded-3" placeholder="Nhập tên thương hiệu">
+            </div>
+
+            <!-- Size -->
+            <div class="col-md-6">
+              <label for="sizes" class="form-label fw-semibold">
+                <i class="bi bi-aspect-ratio"></i> Size
+              </label>
+              <input type="text" name="sizes" id="sizes" class="form-control rounded-3" placeholder="Ví dụ: 38, 39, 40">
+            </div>
+
+            <!-- Hình ảnh -->
+            <div class="col-md-6">
+              <label for="image" class="form-label fw-semibold">
+                <i class="bi bi-image"></i> Hình ảnh
+              </label>
+              <input type="text" name="image" id="image" class="form-control rounded-3" placeholder="Gắn link hình ảnh">
+            </div>
+
+            <!-- Submit -->
+            <div class="col-12 d-grid mt-3">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                <i class="bi bi-check-circle"></i> Thêm sản phẩm
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
