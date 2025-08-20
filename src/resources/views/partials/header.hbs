@@ -5,6 +5,8 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      
+      <!-- Menu trái -->
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="/">Trang chủ</a>
@@ -25,10 +27,23 @@
           <a class="nav-link disabled" aria-disabled="true">Disabled</a>
         </li>
       </ul>
-      <form class="d-flex" role="search">
+
+      <!-- Ô tìm kiếm -->
+      <form class="d-flex me-3" role="search">
         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
         <button class="btn btn-outline-success" type="submit">Search</button>
       </form>
+
+      <!-- Đăng nhập / Đăng xuất -->
+      <div class="d-flex align-items-center">
+        {{#if session.username}}
+          <span class="me-2">Xin chào, <strong>{{session.username}}</strong></span>
+          <a href="/auth/logout" class="btn btn-outline-danger btn-sm">Đăng xuất</a>
+        {{else}}
+          <a href="/auth/login" class="btn btn-outline-primary btn-sm me-2">Đăng nhập</a>
+          <a href="/auth/register" class="btn btn-success btn-sm">Đăng ký</a>
+        {{/if}}
+      </div>
     </div>
   </div>
 </nav>
